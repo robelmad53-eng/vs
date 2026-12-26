@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VS — Sports Debates</title>
+<style>
+:root{--bg:#090b10;--panel:#141821;--panel2:#1b2230;--text:#f5f7fb;--muted:#9aa5b5;--line:#283142;--accent:#f4f6fa;--blue:#4d8dff;--red:#ff5c70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:950;font-size:25px;letter-spacing:-1.5px}.logo span{color:#8caeff}.tag{color:var(--muted);font-size:11px;letter-spacing:2px}
+main{max-width:680px;margin:auto;padding:16px 14px 90px}.hero{padding:17px 4px 18px}.hero h1{font-size:30px;line-height:1.08;margin:0 0 7px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:10px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:22px;font-weight:700;cursor:pointer}.tab.active{background:#f3f5f8;color:#10131a;border-color:#f3f5f8}
+.composer,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}.composer{padding:14px}.composer-top{display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#78a6ff,#8a5cff);display:grid;place-items:center;font-weight:900;color:#fff}.fakeinput{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:22px;padding:10px 14px;color:var(--muted);cursor:pointer;text-align:left}.compose-actions{display:flex;gap:8px;margin-top:12px}.smallbtn{background:transparent;border:1px solid var(--line);color:#dbe2ee;border-radius:10px;padding:8px 11px;cursor:pointer}
+.cardhead{padding:14px 15px 10px;display:flex;align-items:center;justify-content:space-between}.user{display:flex;gap:9px;align-items:center}.user .avatar{width:32px;height:32px;font-size:12px}.username{font-weight:800}.time{font-size:12px;color:var(--muted)}.sport{font-size:11px;color:#b7caff;background:#202c43;border-radius:20px;padding:5px 9px}
+.question{padding:0 15px 13px;font-weight:800;font-size:18px;line-height:1.25}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}.side{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:11px;text-align:center;cursor:pointer;transition:.15s}.side:active{transform:scale(.98)}.side img{width:100%;height:110px;object-fit:cover;border-radius:9px;background:#30394a}.side h3{font-size:15px;margin:8px 0 2px}.side .hint{font-size:11px;color:var(--muted)}.side.chosen{border:2px solid var(--blue);padding:10px}.side.chosen .hint{color:#9fc0ff}
+.results{padding:0 15px 13px}.bar{height:8px;background:#30394a;border-radius:9px;overflow:hidden;display:flex;margin:7px 0}.bar .left{background:var(--blue)}.bar .right{background:var(--red)}.resultlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.cardfoot{border-top:1px solid var(--line);padding:11px 15px;display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10141dec;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6}nav .navinner{max-width:680px;width:100%;display:flex;justify-content:space-around;padding:10px 4px 14px}nav button{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer}nav button b{display:block;font-size:19px;margin-bottom:2px;color:inherit}nav button.active{color:white}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:10}.modal.show{display:flex}.sheet{background:#151b26;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px;width:min(100%,600px);max-height:90vh;overflow:auto}.sheet h2{margin:0 0 14px}.field{width:100%;margin:7px 0 12px;background:#0e131c;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;font:inherit}.primary{width:100%;border:0;border-radius:12px;background:#f2f4f8;color:#10131a;padding:13px;font-weight:900;cursor:pointer}.close{float:right;background:none;border:0;color:white;font-size:22px;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media(min-width:600px){main{padding-top:22px}.side img{height:160px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">V<span>S</span></div><div class="tag">SPORTS. OPINIONS. DEBATE.</div></div><button class="smallbtn" onclick="openModal()">＋ Create</button></header>
+<main>
+<section class="hero"><h1>Every game has<br>two sides.</h1><p>Pick a side. Make your case. Settle the debate.</p></section>
+<div class="tabs"><button class="tab active" onclick="setTab('For You',this)">For You</button><button class="tab" onclick="setTab('Trending',this)">Trending</button><button class="tab" onclick="setTab('Latest',this)">Latest</button></div>
+<section class="composer"><div class="composer-top"><div class="avatar">Y</div><button class="fakeinput" onclick="openModal()">Start a sports debate...</button></div><div class="compose-actions"><button class="smallbtn" onclick="openModal()">＋ Add photo</button><button class="smallbtn" onclick="openModal()">⚡ VS Poll</button></div></section>
+<div id="feed"></div>
+</main>
+<nav><div class="navinner"><button class="active" onclick="navTo('Home',this)"><b>⌂</b>Home</button><button onclick="navTo('Explore',this)"><b>⌕</b>Explore</button><button onclick="openModal()"><b>＋</b>Create</button><button onclick="navTo('Saved',this)"><b>♡</b>Saved</button><button onclick="navTo('Profile',this)"><b>◉</b>Profile</button></div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><button class="close" onclick="closeModal()">×</button><h2>Create a debate</h2><label>Debate question</label><input id="question" class="field" placeholder="Who is the greatest...?"><label>Option A</label><input id="optionA" class="field" placeholder="e.g. Lionel Messi"><label>Option B</label><input id="optionB" class="field" placeholder="e.g. Cristiano Ronaldo"><label>Sport</label><select id="sport" class="field"><option>Football</option><option>Basketball</option><option>Boxing</option><option>Tennis</option><option>Other</option></select><button class="primary" onclick="createPost()">Post debate</button></div></div>
+<script>
+const posts=[
+{id:1,user:'GoalTalk',initial:'G',time:'12 min ago',sport:'FOOTBALL',q:'Who is the greatest football player of all time?',a:'Lionel Messi',b:'Cristiano Ronaldo',votesA:68,votesB:32,comments:124},
+{id:2,user:'CourtsideDaily',initial:'C',time:'38 min ago',sport:'BASKETBALL',q:'Who would you build a team around?',a:'LeBron James',b:'Michael Jordan',votesA:44,votesB:56,comments:89},
+{id:3,user:'FightNight',initial:'F',time:'1 hr ago',sport:'BOXING',q:'Who had the more impressive career?',a:'Muhammad Ali',b:'Mike Tyson',votesA:73,votesB:27,comments:56}
+];let voted={};let currentTab='For You';
+function render(){const feed=document.getElementById('feed');feed.innerHTML='';let list=[...posts];if(currentTab==='Trending')list.sort((x,y)=>y.comments-x.comments);if(currentTab==='Latest')list.reverse();list.forEach(p=>{let total=p.votesA+p.votesB,pa=Math.round(p.votesA/total*100),pb=100-pa;let el=document.createElement('article');el.className='card';el.innerHTML=`<div class="cardhead"><div class="user"><div class="avatar">${p.initial}</div><div><div class="username">${esc(p.user)}</div><div class="time">${esc(p.time)}</div></div></div><span class="sport">${esc(p.sport)}</span></div><div class="question">${esc(p.q)}</div><div class="versus"><button class="side ${voted[p.id]==='a'?'chosen':''}" onclick="vote(${p.id},'a')"><div style="height:74px;display:grid;place-items:center;font-size:34px">🏆</div><h3>${esc(p.a)}</h3><div class="hint">${voted[p.id]?'Your vote':'TAP TO VOTE'}</div></button><button class="side ${voted[p.id]==='b'?'chosen':''}" onclick="vote(${p.id},'b')"><div style="height:74px;display:grid;place-items:center;font-size:34px">🔥</div><h3>${esc(p.b)}</h3><div class="hint">${voted[p.id]?'Your vote':'TAP TO VOTE'}</div></button></div><div class="results"><div class="resultlabels"><span>${pa}% ${esc(p.a)}</span><span>${pb}% ${esc(p.b)}</span></div><div class="bar"><div class="left" style="width:${pa}%"></div><div class="right" style="width:${pb}%"></div></div></div><div class="cardfoot"><span>♡ ${p.comments} comments</span><span>${total.toLocaleString()} votes</span><span>↗ Share</span></div>`;feed.appendChild(el)});}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function vote(id,side){let p=posts.find(x=>x.id===id);if(!p)return;if(voted[id]){if(voted[id]===side)return;p[voted[id]==='a'?'votesA':'votesB']--;}p[side==='a'?'votesA':'votesB']++;voted[id]=side;render()}
+function setTab(t,b){currentTab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+function createPost(){let q=document.getElementById('question').value.trim(),a=document.getElementById('optionA').value.trim(),b=document.getElementById('optionB').value.trim();if(!q||!a||!b){alert('Please add a question and both sides.');return}posts.unshift({id:Date.now(),user:'You',initial:'Y',time:'Just now',sport:document.getElementById('sport').value.toUpperCase(),q,a,b,votesA:0,votesB:0,comments:0});['question','optionA','optionB'].forEach(id=>document.getElementById(id).value='');closeModal();currentTab='Latest';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.textContent==='Latest'));render();window.scrollTo({top:0,behavior:'smooth'})}
+function navTo(name,b){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(name!=='Home')alert(name+' section is a preview. This prototype focuses on the debate feed.')}
+render();
+</script>
+</body>
+</html>
